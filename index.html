@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For-rest | 일상에 쉼표를 더하는 꽃</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #556B2F; /* 올리브 그린 */
+            --secondary-color: #8B5A2B; /* 따뜻한 우드 브라운 */
+            --bg-color: #FAFAF8; /* 따뜻한 베이지 계열 배경 */
+            --text-color: #333333;
+            --light-text: #666666;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, .quote {
+            font-family: 'Nanum Myeongjo', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background-color: #F0EFEB;
+            border-bottom: 1px solid #E5E4E2;
+        }
+        .hero-logo-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 14px;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 30px;
+        }
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            background-color: #D3D8D3;
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            border-radius: 10px;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover { background-color: #435425; }
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        .btn-secondary:hover { background-color: #f4f6f0; }
+
+        /* General Section Styling */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        /* About Section */
+        .about-text {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        .quote {
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Problem & Solution */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+        }
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+        }
+        .comparison-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Portfolio */
+        .portfolio-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .gallery-item {
+            background-color: #e9e5df;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .service-card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            border-top: 4px solid var(--secondary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Trust Elements */
+        .trust-section {
+            background-color: #F0EFEB;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+        }
+        .trust-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .trust-list li {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* Contact & Footer */
+        .contact-info {
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .contact-notice {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #333;
+            color: white;
+        }
+        footer p { margin: 5px 0; }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-logo-placeholder">
+            [로고 이미지 영역]<br>따뜻한 우드톤<br>나무 모티브
+        </div>
+        <h1>일상에 쉼표를 더하는 꽃, For-rest</h1>
+        <p>바쁜 일상 속 잠시 숨을 고를 수 있도록,<br>꽃과 식물로 편안한 공간과 순간을 디자인합니다.</p>
+        
+        <div class="hero-image-placeholder">
+            [히어로 이미지 영역]<br>자연광 아래 플라워 작업실, 꽃다발과 식물이 어우러진 따뜻한 숲속 분위기
+        </div>
+
+        <div class="cta-buttons">
+            <a href="#contact" class="btn btn-primary">🌷 꽃 예약하기</a>
+            <a href="https://open.kakao.com/o/sqjJ19jg" target="_blank" class="btn btn-secondary">💬 쉼표 상담하기</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About For-rest</h2>
+        <div class="about-text">
+            <p><strong>꽃으로 휴식을 전하는 브랜드, For-rest</strong></p>
+            <p>'For-rest'는 For + Rest의 의미를 담고 있습니다.<br>
+            꽃은 단순한 선물이 아니라 마음을 전하는 가장 따뜻한 방법이라고 믿습니다.<br>
+            한 송이의 꽃이 지친 하루를 위로하고, 특별한 순간을 더욱 오래 기억하게 만들 수 있도록 정성을 담아 작업합니다.</p>
+        </div>
+        <div class="quote">
+            "당신이 가장 지친 날, 포레스트가 한 송이의 쉼표가 되어드릴게요."
+        </div>
+    </section>
+
+    <!-- Problem & Solution Section -->
+    <section id="solution">
+        <h2 class="section-title">Why For-rest?</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>이런 고민이 있으신가요?</h3>
+                <ul>
+                    <li>특별한 날 어떤 꽃을 선택해야 할지 모르겠어요.</li>
+                    <li>흔한 꽃다발 말고 나만의 감성이 담긴 선물을 하고 싶어요.</li>
+                    <li>공간에 어울리는 플라워 스타일링이 필요해요.</li>
+                    <li>꽃을 오래 즐기고 싶지만 관리가 어려워요.</li>
+                </ul>
+                <p style="color: #d9534f; margin-top: 20px; font-weight: bold;">⚠️ 문제를 그대로 두면...</p>
+                <ul style="color: #666;">
+                    <li>의미 없는 선물로 기억될 수 있습니다.</li>
+                    <li>공간의 분위기를 충분히 살리지 못할 수 있습니다.</li>
+                    <li>원하는 스타일과 다른 결과물을 받게 될 수 있습니다.</li>
+                </ul>
+            </div>
+            <div class="card" style="border-left: 4px solid var(--primary-color);">
+                <h3>For-rest만의 해결 방식</h3>
+                <p>꽃을 만드는 것이 아니라, 고객의 이야기를 담습니다.</p>
+                <ol>
+                    <li><strong>충분한 상담:</strong> 용도, 공간, 전달하고 싶은 감정을 먼저 듣습니다.</li>
+                    <li><strong>맞춤 디자인:</strong> 계절감과 고객의 취향을 반영해 디자인합니다.</li>
+                    <li><strong>자연스러운 컬러 조합:</strong> 과한 장식보다 편안하고 따뜻한 무드를 우선합니다.</li>
+                </ol>
+            </div>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>구분</th>
+                    <th>일반 주문</th>
+                    <th>For-rest</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>디자인</strong></td>
+                    <td>정형화된 디자인</td>
+                    <td>고객 맞춤 제작</td>
+                </tr>
+                <tr>
+                    <td><strong>중심 요소</strong></td>
+                    <td>꽃 종류 중심</td>
+                    <td>감정과 스토리 중심</td>
+                </tr>
+                <tr>
+                    <td><strong>제공 가치</strong></td>
+                    <td>단순 구매</td>
+                    <td>경험과 분위기 제공</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">Portfolio</h2>
+        <p style="text-align: center;">For-rest 대표 작업 (Bouquet / Space Styling / One-day Class)</p>
+        <div class="portfolio-gallery">
+            <!-- 갤러리 이미지 영역 (총 9~12장 요청에 맞춘 플레이스홀더 9개 배치) -->
+            <div class="gallery-item">[실제 작업 사진 1]<br>소중한 순간 맞춤 꽃다발</div>
+            <div class="gallery-item">[실제 작업 사진 2]<br>카페 플라워 스타일링</div>
+            <div class="gallery-item">[실제 작업 사진 3]<br>힐링 원데이 클래스</div>
+            <div class="gallery-item">[실제 작업 사진 4]<br>감성 꽃다발</div>
+            <div class="gallery-item">[실제 작업 사진 5]<br>매장 연출</div>
+            <div class="gallery-item">[실제 작업 사진 6]<br>클래스 스케치</div>
+            <div class="gallery-item">[실제 작업 사진 7]<br>프로포즈 꽃</div>
+            <div class="gallery-item">[실제 작업 사진 8]<br>홈 스타일링</div>
+            <div class="gallery-item">[실제 작업 사진 9]<br>시즌 클래스 작품</div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🌷 주문 제작 꽃다발</h3>
+                <p>기념일, 생일, 프로포즈, 감사 선물</p>
+            </div>
+            <div class="service-card">
+                <h3>🌿 정기 꽃 구독</h3>
+                <p>집과 사무실에 계절의 꽃을 정기 배송</p>
+            </div>
+            <div class="service-card">
+                <h3>🏡 공간 플라워 스타일링</h3>
+                <p>매장, 카페, 행사 공간 연출</p>
+            </div>
+            <div class="service-card">
+                <h3>💐 원데이 클래스</h3>
+                <p>꽃을 통해 휴식을 경험하는 소규모 클래스</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Elements Section -->
+    <section id="trust">
+        <div class="trust-section">
+            <h2 class="section-title" style="margin-bottom: 20px;">플로리스트의 손길로 완성합니다</h2>
+            <ul class="trust-list">
+                <li>✔️ 플로리스트 직접 상담 및 제작</li>
+                <li>✔️ 계절 꽃 중심의 신선한 소재 사용</li>
+                <li>✔️ 고객 맞춤 제작 방식 운영</li>
+                <li>✔️ 소규모 예약제로 높은 완성도 유지</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-info">
+            <p>꽃이 필요한 순간, 편하게 문의하세요.</p>
+            
+            <div class="contact-buttons">
+                <a href="tel:01012345678" class="btn btn-secondary">📞 010-1234-5678</a>
+                <a href="https://open.kakao.com/o/sqjJ19jg" target="_blank" class="btn btn-primary">💬 카카오톡 상담</a>
+            </div>
+
+            <div class="contact-notice">
+                <strong>[운영 안내]</strong><br><br>
+                🕒 상담 가능 시간 : 오전 10:00 ~ 오후 7:00<br>
+                ✅ 예약 우선 운영<br>
+                ✅ 클래스 및 대량 주문은 사전 문의 필수
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>For-rest</h2>
+        <p>꽃으로 일상에 작은 쉼표를 더합니다.</p>
+        <p style="font-size: 0.8rem; margin-top: 20px; color: #aaa;">© For-rest. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
